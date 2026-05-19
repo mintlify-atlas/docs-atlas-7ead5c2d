@@ -1,0 +1,162 @@
+---
+title: 'Deploy ESEN to Vercel, Netlify, or any static host'
+description: 'How to publish ESEN to a public URL using Vercel (web UI, GitHub, or CLI) or Netlify drag-and-drop. No build step, no npm install, no server required.'
+---
+
+ESEN is a fully static application built with plain HTML, CSS, and JavaScript — no framework, no build tool, no package manager. Deploying it means copying the project folder to a static hosting provider and receiving a public URL. The entire process takes under two minutes. All features work identically whether you open the app locally from your file system or visit it at a deployed URL.
+
+## Opening locally (no deployment needed)
+
+If you only need to run ESEN on your own machine, you do not need to deploy it at all.
+
+<Steps>
+  <Step title="Open index.html in your browser">
+    Double-click `index.html` in the project folder, or drag it into an open browser window. There is no `npm install`, no build step, and no local server to start. The app runs entirely in the browser.
+  </Step>
+</Steps>
+
+<Note>
+  ESEN stores all data in browser memory for the current session only — there is no `localStorage`, no database, and no API. A page refresh resets all data to the built-in demo values. A deployment makes the app accessible from any device via a shared URL, but data is not shared between sessions.
+</Note>
+
+## Deploy to Vercel
+
+Vercel is the recommended hosting platform for ESEN. The included `vercel.json` file configures the static build and applies security headers automatically.
+
+<Tabs>
+  <Tab title="Web UI (no CLI)">
+    Deploy directly from the Vercel dashboard without installing anything.
+
+    <Steps>
+      <Step title="Create a Vercel account">
+        Go to [vercel.com](https://vercel.com) and create a free account if you do not already have one.
+      </Step>
+      <Step title="Start a new project">
+        In your dashboard, click **Add New → Project**.
+      </Step>
+      <Step title="Upload the project folder">
+        Select **Upload** and drag the entire `esen/` folder into the upload area.
+      </Step>
+      <Step title="Deploy">
+        Click **Deploy**. Vercel builds and serves the project in under 30 seconds and gives you a public URL such as `https://esen.vercel.app`.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="GitHub">
+    Connect a GitHub repository to Vercel for automatic redeploys on every push.
+
+    <Steps>
+      <Step title="Push the project to GitHub">
+        Create a repository on [github.com](https://github.com) (public or private) and push all files from the project folder.
+      </Step>
+      <Step title="Import the repository in Vercel">
+        In your Vercel dashboard, click **Add New → Project** and select the repository you just created.
+      </Step>
+      <Step title="Deploy with default settings">
+        Leave all configuration fields at their defaults — Vercel detects the `vercel.json` file automatically. Click **Deploy**.
+      </Step>
+    </Steps>
+
+    <Tip>
+      After the initial import, every `git push` to the repository's default branch triggers a new deployment automatically. Vercel also creates preview deployments for pull requests.
+    </Tip>
+  </Tab>
+  <Tab title="Vercel CLI">
+    Deploy from your terminal using the Vercel CLI.
+
+    <Steps>
+      <Step title="Install the Vercel CLI">
+        <CodeGroup>
+
+        ```bash npm
+        npm install -g vercel
+        ```
+
+        ```bash yarn
+        yarn global add vercel
+        ```
+
+        </CodeGroup>
+      </Step>
+      <Step title="Run vercel from the project folder">
+        ```bash
+        cd esen
+        vercel
+        ```
+
+        Follow the prompts in your terminal. On first run, the CLI asks you to log in, link a Vercel account, and confirm the project name.
+      </Step>
+      <Step title="Promote to production (optional)">
+        The first `vercel` command creates a preview URL. To deploy to your production domain, run:
+
+        ```bash
+        vercel --prod
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Deploy to Netlify
+
+Netlify supports deploying static sites with a single drag-and-drop action.
+
+<Steps>
+  <Step title="Open the Netlify dashboard">
+    Go to [netlify.com](https://netlify.com) and log in or create a free account.
+  </Step>
+  <Step title="Drag and drop the project folder">
+    On the dashboard, locate the drag-and-drop deployment area and drag the entire `esen/` folder into it.
+  </Step>
+  <Step title="Receive your public URL">
+    Netlify processes the upload and immediately provides a public URL for your site. No additional configuration is required.
+  </Step>
+</Steps>
+
+## The vercel.json configuration
+
+The project includes a `vercel.json` file that tells Vercel how to serve the site and what security headers to attach to every response. You do not need to edit this file.
+
+```json vercel.json
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "**/*",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options",        "value": "DENY"    },
+        { "key": "X-XSS-Protection",       "value": "1; mode=block" }
+      ]
+    }
+  ]
+}
+```
+
+| Field | Value | Purpose |
+|-------|-------|---------|
+| `version` | `2` | Vercel platform version |
+| `builds[].use` | `@vercel/static` | Serves all files as a static site with no build step |
+| `X-Content-Type-Options` | `nosniff` | Prevents MIME-type sniffing attacks |
+| `X-Frame-Options` | `DENY` | Blocks the site from being embedded in iframes |
+| `X-XSS-Protection` | `1; mode=block` | Enables the browser's built-in XSS filter |
+
+## After deployment
+
+Once the deployment finishes, you receive a public HTTPS URL. Visit it in any browser and you will see the ESEN login screen. Every feature — logging in, registering activities, viewing the student history, exporting CSV reports — works identically to running the app locally. No backend, no database, and no additional configuration is needed.
+
+<Note>
+  ESEN stores all data in the browser's memory for the duration of the session. Data does not persist between page reloads unless you extend `app.js` to use `localStorage`. This is expected behavior for the current version.
+</Note>

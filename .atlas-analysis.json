@@ -1,0 +1,88 @@
+{
+  "projectType": "saas",
+  "projectName": "ESEN",
+  "projectDescription": "A web-based system for managing and tracking student extracurricular activities, built with vanilla HTML, CSS, and JavaScript using the OOHDM methodology.",
+  "theme": "almond",
+  "primaryColor": "#1d9c74",
+  "lightColor": "#bee4d8",
+  "darkColor": "#8cccbc",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "deployment"
+            ]
+          },
+          {
+            "group": "User Guides",
+            "pages": [
+              "guides/administrator",
+              "guides/student",
+              "guides/activities"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/dashboard",
+              "features/reports",
+              "features/categories"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Configuration",
+            "pages": [
+              "reference/data-model",
+              "reference/demo-accounts",
+              "reference/deployment-options"
+            ]
+          },
+          {
+            "group": "Technical Details",
+            "pages": [
+              "reference/architecture",
+              "reference/javascript-api"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Role-based access control (Administrator and Student roles)",
+    "Extracurricular activity registration with categories, dates, resolutions, and hours",
+    "Student participation tracking with accumulated hours",
+    "Activity filtering by category and month",
+    "CSV report export",
+    "Responsive design — works on mobile and desktop",
+    "No server or build step required — pure static site",
+    "Five activity categories: Academic, Sports, Cultural, Volunteering, Leadership"
+  ],
+  "publicApiSurface": [
+    "doLogin() — authenticates user with username, password, and role",
+    "logout() — ends the current session and returns to login screen",
+    "showView(v) — navigates to a named view (dashboard, actividades, estudiantes, reportes, mi-historial, actividades-pub)",
+    "openModal(mode, id) — opens the activity form modal in add or edit mode",
+    "saveActividad() — creates or updates an activity record",
+    "deleteAct(id) — permanently removes an activity",
+    "toggleActivo(id) — enables or disables an activity",
+    "exportCSV() — downloads all activity data as a UTF-8 CSV file",
+    "renderDash() — refreshes the admin dashboard statistics and recent activity table",
+    "renderActTable() — re-renders the filtered activities table",
+    "renderEstTable() — re-renders the student list with search filtering",
+    "renderReportes() — refreshes category bar charts and summary statistics",
+    "renderHistorial() — refreshes the current student's participation history",
+    "renderPub() — renders the public activities list for student view"
+  ]
+}

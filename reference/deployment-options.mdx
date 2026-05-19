@@ -1,0 +1,134 @@
+---
+title: 'ESEN deployment: Vercel, Netlify, and other static hosts'
+description: 'Technical reference for all ESEN hosting options: local file access, Vercel with vercel.json security headers, Netlify drag-and-drop, and GitHub Pages.'
+---
+
+ESEN is a browser-only static web application. It requires no build step, no package manager, no environment variables, and no server-side runtime. The entire application is delivered as three files — `index.html`, `style.css`, and `app.js` — and runs entirely in the visitor's browser. This makes deployment to any static host straightforward, and local testing as simple as double-clicking a file.
+
+## Files included in a deployment
+
+| File | Purpose |
+|---|---|
+| `index.html` | Application shell and all HTML markup |
+| `style.css` | All styles including CSS custom properties and responsive layout |
+| `app.js` | All application logic, demo data, and event listeners |
+| `favicon.svg` | Browser tab icon |
+| `vercel.json` | Vercel-specific build and header configuration |
+
+## Deployment options
+
+<AccordionGroup>
+
+  <Accordion title="Local — open directly in a browser" defaultOpen={true}>
+    The simplest option. ESEN works over the `file://` protocol with no web server required.
+
+    <Steps>
+      <Step title="Download or clone the repository">
+        Obtain the project folder containing `index.html`, `style.css`, `app.js`, `favicon.svg`, and `vercel.json`.
+      </Step>
+      <Step title="Open index.html">
+        Double-click `index.html` in your file manager, or drag it into a browser tab. The login screen appears immediately.
+      </Step>
+    </Steps>
+
+    <Note>
+      Tabler Icons loads from a CDN (`cdn.jsdelivr.net`). Icons will not render if the browser has no internet access. All application logic works offline.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Vercel (recommended for static hosting)">
+    The repository includes a `vercel.json` that configures the build, routing, and security headers. No additional setup is needed.
+
+    <Steps>
+      <Step title="Install the Vercel CLI or connect via the dashboard">
+        Either run `npx vercel` from the project folder, or import the repository from the Vercel dashboard.
+      </Step>
+      <Step title="Deploy">
+        Vercel reads `vercel.json` automatically. No build command or output directory needs to be configured manually.
+      </Step>
+    </Steps>
+
+    **`vercel.json` contents**
+
+    ```json vercel.json
+    {
+      "version": 2,
+      "builds": [
+        {
+          "src": "**/*",
+          "use": "@vercel/static"
+        }
+      ],
+      "routes": [
+        {
+          "src": "/(.*)",
+          "dest": "/$1"
+        }
+      ],
+      "headers": [
+        {
+          "source": "/(.*)",
+          "headers": [
+            { "key": "X-Content-Type-Options", "value": "nosniff" },
+            { "key": "X-Frame-Options",        "value": "DENY"    },
+            { "key": "X-XSS-Protection",       "value": "1; mode=block" }
+          ]
+        }
+      ]
+    }
+    ```
+
+    **Security headers applied to every response**
+
+    | Header | Value | Effect |
+    |---|---|---|
+    | `X-Content-Type-Options` | `nosniff` | Prevents MIME-type sniffing attacks |
+    | `X-Frame-Options` | `DENY` | Blocks the app from being embedded in an `<iframe>` |
+    | `X-XSS-Protection` | `1; mode=block` | Enables the browser's built-in XSS filter |
+  </Accordion>
+
+  <Accordion title="Netlify — drag and drop">
+    No configuration file is required for Netlify.
+
+    <Steps>
+      <Step title="Open Netlify Drop">
+        Go to [app.netlify.com/drop](https://app.netlify.com/drop) in your browser.
+      </Step>
+      <Step title="Drag the project folder">
+        Drag the entire ESEN project folder onto the Netlify Drop page. Netlify detects that the folder contains a static site and publishes it immediately.
+      </Step>
+    </Steps>
+
+    <Tip>
+      To add the same security headers that ship in `vercel.json`, create a `_headers` file in the project root and add the equivalent Netlify header rules.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Other static hosts">
+    Any service that serves static files works without modification.
+
+    | Host | Method |
+    |---|---|
+    | GitHub Pages | Push to a `gh-pages` branch or configure a repository's Pages settings to serve from `main` |
+    | Surge | Run `surge` in the project directory |
+    | Cloudflare Pages | Connect the repository in the Cloudflare dashboard; set build command to blank and output directory to `/` |
+    | Amazon S3 | Enable static website hosting on the bucket and upload all files |
+    | Any shared hosting | Upload files via FTP or SFTP to the public web root |
+  </Accordion>
+
+</AccordionGroup>
+
+## What is not required
+
+- No Node.js or npm install
+- No build step or bundler (Webpack, Vite, etc.)
+- No environment variables
+- No server-side language (PHP, Python, etc.)
+- No database or API
+
+The only external network request the app makes at runtime is loading Tabler Icons from the CDN defined in `index.html`:
+
+```html
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+```

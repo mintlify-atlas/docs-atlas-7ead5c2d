@@ -1,81 +1,126 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: 'Get started with ESEN: open, log in, first actions'
+description: 'Open ESEN, pick admin or student role, enter demo credentials, then register your first activity as admin or view participation history as a student.'
 ---
 
-## Get started in three steps
+ESEN (Sistema de Gestión de Actividades Extracurriculares) is a browser-only static web application — there is nothing to install and no server to start. You open a single HTML file and you are immediately in a working system. This guide walks you through logging in and completing the first meaningful action for each role: administrators register a new extracurricular activity, and students check their participation history with accumulated hours.
 
-Get your documentation site running locally and make your first customization.
+## Open the app
 
-### Step 1: Set up your local environment
+<Tabs>
+  <Tab title="Local file">
+    <Steps>
+      <Step title="Locate the project folder">
+        Find the folder containing `index.html`, `app.js`, `style.css`, and the other project files.
+      </Step>
+      <Step title="Open index.html in your browser">
+        Double-click `index.html`, or drag it into an open browser window. The ESEN login screen appears immediately — no build step, no `npm install`, no local server required.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Deployed URL">
+    <Steps>
+      <Step title="Visit your deployment URL">
+        Open the public URL you received after deploying to Vercel or Netlify (for example, `https://esen.vercel.app`). The login screen loads instantly because ESEN is a fully static site.
+      </Step>
+    </Steps>
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Note>
+      If you have not deployed ESEN yet, see the [Deployment guide](/deployment) to get a public URL in under two minutes.
+    </Note>
+  </Tab>
+</Tabs>
 
-### Step 2: Deploy your changes
+## Log in
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+The login screen shows the ESEN logo, two role tabs, and username/password fields. The credentials are pre-filled with the admin demo values when the page loads.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+<Steps>
+  <Step title="Choose your role">
+    Click **Administrador** or **Estudiante** at the top of the login card. The input fields update automatically with the correct demo credentials for the selected role.
+  </Step>
+  <Step title="Enter your credentials">
+    Use the pre-filled values or type them manually:
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    | Role | Username | Password |
+    |------|----------|----------|
+    | Administrador | `admin01` | `admin123` |
+    | Estudiante | `est2021` | `est123` |
 
-### Step 3: Go live
+    <Note>
+      The demo credentials are shown in the hint text at the bottom of the login card. In a real deployment you would replace the `USUARIOS` array in `app.js` with your own accounts.
+    </Note>
+  </Step>
+  <Step title="Click Iniciar sesión">
+    Click the **Iniciar sesión** button. If the credentials match the selected role, you enter the application. If not, an error message appears below the fields — check that the selected role tab matches the account you are using.
+  </Step>
+</Steps>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+## First action
 
-## Next steps
+After logging in, the sidebar and main area change depending on your role. Follow the path for your role below.
 
-Now that you have your docs running, explore these key features:
+<Tabs>
+  <Tab title="Administrator">
+    Administrators land on the **Panel de control** (dashboard), which shows summary statistics and recent activities. The first meaningful action is registering a new extracurricular activity.
 
-<CardGroup cols={2}>
+    <Steps>
+      <Step title="Navigate to Activities">
+        In the left sidebar, click **Actividades**. The activities table loads with any existing records.
+      </Step>
+      <Step title="Open the registration form">
+        Click the **Registrar actividad** button in the top-right corner of the card. A modal dialog appears with the activity form.
+      </Step>
+      <Step title="Fill in the required fields">
+        All fields marked with `*` are required. The form uses these field IDs from the source:
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+        | Field | ID | Description |
+        |-------|----|-------------|
+        | Activity name | `f-nombre` | Full name of the activity, e.g. `Taller de liderazgo estudiantil` |
+        | Category | `f-cat` | One of: Académico, Deportivo, Cultural, Voluntariado, Liderazgo |
+        | Hours | `f-horas` | Number of hours, e.g. `8` |
+        | Resolution number | `f-res` | Official resolution ID, e.g. `RES-2024-045` |
+        | Date | `f-fecha` | Activity date using the date picker |
+        | Description | `f-desc` | Brief description of the activity (optional) |
+        | Participants | `f-part` | Student names separated by commas, e.g. `Carlos Mamani, Lucía Torres` |
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+        <Note>
+          The **Participantes** field (`f-part`) links students to this activity. Students entered here will see this activity in their **Mi historial** view, with the hours counted toward their total.
+        </Note>
+      </Step>
+      <Step title="Save the activity">
+        Click **Guardar**. A confirmation toast appears at the top of the screen and the new activity row appears in the table immediately. If any required field is empty, a warning toast prompts you to complete the form before saving.
+      </Step>
+    </Steps>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+    <Tip>
+      After registering your first activity, explore the **Estudiantes** view to see participants listed with their accumulated hours, and the **Reportes** view to see hours broken down by category with an option to export a CSV file.
+    </Tip>
+  </Tab>
+  <Tab title="Student">
+    Students land directly on **Mi historial**, which is the primary view for a student account. It shows activities you have participated in and your total accumulated hours.
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+    <Steps>
+      <Step title="Read your summary statistics">
+        At the top of the page, three summary cards show:
+        - **Actividades** — total number of activities you have participated in
+        - **Horas acumuladas** — total hours across all your activities
+        - **Horas validadas** — hours confirmed by the administrator
+      </Step>
+      <Step title="Browse your participation history">
+        Below the summary cards, the **Historial de participación** section lists each activity you appear in. Each entry shows the activity name, category badge, date, resolution number, and hours validated.
 
-</CardGroup>
+        <Note>
+          The demo student account (`est2021`) is Lucía Torres. She appears as a participant in the Taller de Emprendimiento (8h), Festival de Arte (4h), and Taller de Liderazgo (10h) — giving her 22 total hours out of the box.
+        </Note>
+      </Step>
+      <Step title="Browse all registered activities">
+        In the left sidebar, click **Actividades** to see the full list of active extracurricular activities registered by the administrator, including their category, date, resolution number, and hours.
+      </Step>
+    </Steps>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+    <Tip>
+      If your history shows no activities, ask your administrator to add your name to the **Participantes** field when registering activities. Your name must match exactly (including accents) as it is stored in the system.
+    </Tip>
+  </Tab>
+</Tabs>

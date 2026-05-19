@@ -1,0 +1,154 @@
+---
+title: 'ESEN data model: Activity, Student, and User objects'
+description: 'Field-by-field reference for the three in-memory arrays in ESEN — actividades, estudiantes, and USUARIOS — including types, constraints, and demo examples.'
+---
+
+ESEN stores all data in three in-memory JavaScript arrays: `actividades`, `estudiantes`, and `USUARIOS`. Because the app runs entirely in the browser with no persistence layer, these arrays are re-initialized to their demo values every time the page loads. The following sections document every field of each object, including the types enforced by the application logic and real examples taken directly from the demo data.
+
+<AccordionGroup>
+
+  <Accordion title="Activity object (actividades)">
+
+    Each element of the `actividades` array represents a single extracurricular activity. New activities are appended by `saveActividad()` using fields collected from the activity modal form.
+
+    <ParamField path="body.id" type="number" required>
+      Auto-incremented integer identifier. The demo dataset occupies IDs 1–6; `nextId` starts at `7` so that the first user-created activity receives ID 7.
+    </ParamField>
+
+    <ParamField path="body.nombre" type="string" required>
+      Human-readable name of the activity, e.g. `"Taller de Emprendimiento"`.
+    </ParamField>
+
+    <ParamField path="body.cat" type="string" required>
+      Category. Must be one of the five values recognized by `CAT_COLORS`:
+
+      | Value | Badge class | Display color |
+      |---|---|---|
+      | `Académico` | `badge-blue` | Blue |
+      | `Deportivo` | `badge-teal` | Teal |
+      | `Cultural` | `badge-coral` | Coral |
+      | `Voluntariado` | `badge-green` | Green |
+      | `Liderazgo` | `badge-amber` | Amber |
+    </ParamField>
+
+    <ParamField path="body.res" type="string" required>
+      Resolution number that formally authorizes the activity. Convention: `RES-YYYY-NNN` (e.g. `"RES-2024-001"`).
+    </ParamField>
+
+    <ParamField path="body.fecha" type="string" required>
+      ISO 8601 date string in `YYYY-MM-DD` format (e.g. `"2024-03-15"`). Displayed to users as `DD/MM/YYYY` via `formatDate()`.
+    </ParamField>
+
+    <ParamField path="body.horas" type="number" required>
+      Integer number of hours the activity is worth. Used to compute cumulative hours in the dashboard, reports, and student history.
+    </ParamField>
+
+    <ParamField path="body.desc" type="string">
+      Optional free-text description. The activities table truncates this to 55 characters for display.
+    </ParamField>
+
+    <ParamField path="body.participantes" type="string[]">
+      Array of participant full names (strings). Names must match the `nombre` field of a `estudiantes` entry for the student history view to link them correctly. Example: `["Carlos Mamani", "Lucía Torres"]`.
+    </ParamField>
+
+    <ParamField path="body.activo" type="boolean" required>
+      Whether the activity is currently enabled. New activities default to `true`. Toggle with `toggleActivo(id)`. Only active activities appear in the student-facing public view (`renderPub()`).
+    </ParamField>
+
+    **Example — demo activity (id: 1)**
+
+    ```json
+    {
+      "id": 1,
+      "nombre": "Taller de Emprendimiento",
+      "cat": "Académico",
+      "res": "RES-2024-001",
+      "fecha": "2024-03-15",
+      "horas": 8,
+      "desc": "Taller de emprendimiento para estudiantes de ingeniería y administración.",
+      "participantes": ["Carlos Mamani", "Lucía Torres", "Pedro Quispe"],
+      "activo": true
+    }
+    ```
+
+  </Accordion>
+
+  <Accordion title="Student object (estudiantes)">
+
+    Each element of the `estudiantes` array represents an enrolled student. The array is read-only in the current UI — there is no form for adding or editing students.
+
+    <ParamField path="body.nombre" type="string" required>
+      Full name of the student, e.g. `"Carlos Mamani"`. This value is matched against `activity.participantes` to compute the student's activity count and total hours.
+    </ParamField>
+
+    <ParamField path="body.codigo" type="string" required>
+      Student code in `YYYY-NNNN` format (e.g. `"2021-0452"`). The year component typically reflects the enrollment year.
+    </ParamField>
+
+    <ParamField path="body.dni" type="string" required>
+      National identity document number (DNI), stored as a string to preserve leading zeros if present. Example: `"72345678"`.
+    </ParamField>
+
+    <ParamField path="body.escuela" type="string" required>
+      Name of the faculty or school the student belongs to, e.g. `"Ingeniería de Sistemas"`.
+    </ParamField>
+
+    **Example — demo student**
+
+    ```json
+    {
+      "nombre": "Carlos Mamani",
+      "codigo": "2021-0452",
+      "dni": "72345678",
+      "escuela": "Ingeniería de Sistemas"
+    }
+    ```
+
+  </Accordion>
+
+  <Accordion title="User object (USUARIOS)">
+
+    The `USUARIOS` array holds credentials and role assignments for every account that can log in. It is a constant — no UI exists to add or modify users at runtime.
+
+    <ParamField path="body.user" type="string" required>
+      Username used on the login form (e.g. `"admin01"`).
+    </ParamField>
+
+    <ParamField path="body.pass" type="string" required>
+      Plain-text password (e.g. `"admin123"`). ESEN is a demo app with no backend, so no hashing is applied.
+    </ParamField>
+
+    <ParamField path="body.rol" type="string" required>
+      Role that controls which navigation and views are shown after login. Must be `"admin"` or `"estudiante"`.
+    </ParamField>
+
+    <ParamField path="body.nombre" type="string" required>
+      Display name shown in the sidebar and used to match the student's participation history. For student accounts this must match the corresponding `estudiantes[].nombre` exactly.
+    </ParamField>
+
+    **Example — both demo users**
+
+    ```json
+    [
+      {
+        "user": "admin01",
+        "pass": "admin123",
+        "rol": "admin",
+        "nombre": "Administrador ESEN"
+      },
+      {
+        "user": "est2021",
+        "pass": "est123",
+        "rol": "estudiante",
+        "nombre": "Lucía Torres"
+      }
+    ]
+    ```
+
+  </Accordion>
+
+</AccordionGroup>
+
+<Note>
+  All three arrays live in memory only. Refreshing the page restores the original demo data. To add persistence, replace the array literals with `localStorage.getItem` / `localStorage.setItem` calls, or wire them to a backend API.
+</Note>

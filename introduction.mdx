@@ -1,0 +1,70 @@
+---
+title: "ESEN: Extracurricular activity management for schools"
+description: "ESEN helps institutions register, track, and report on student extracurricular activities. Browser-only — no installation, no server, no build step needed."
+---
+
+ESEN (Sistema de Gestión de Actividades Extracurriculares) is a lightweight, browser-based platform that helps educational institutions register, track, and report on student extracurricular activities. Administrators can manage activities, filter records, and export reports, while students can view their participation history and accumulated validated hours — all without any backend infrastructure.
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Open ESEN in your browser and log in with a demo account in under a minute.
+  </Card>
+  <Card title="Deploy ESEN" icon="cloud" href="/deployment">
+    Publish ESEN to Vercel, Netlify, or any static host in a few simple steps.
+  </Card>
+  <Card title="Administrator Guide" icon="shield-halved" href="/guides/administrator">
+    Learn how to register activities, manage students, and generate reports.
+  </Card>
+  <Card title="Student Guide" icon="user-graduate" href="/guides/student">
+    View your participation history and check your validated extracurricular hours.
+  </Card>
+</CardGroup>
+
+## What ESEN does
+
+ESEN provides two role-based views in a single static web application:
+
+- **Administrators** register extracurricular activities with full details (category, date, resolution number, hours, and participants), edit or disable existing records, search the student roster, and export activity data as a CSV report.
+- **Students** see the activities they have participated in, their accumulated hours, and a read-only list of all current activities.
+
+<CardGroup cols={3}>
+  <Card title="No server needed" icon="server">
+    Runs as a pure static site — host it anywhere that serves HTML files.
+  </Card>
+  <Card title="Role-based access" icon="users">
+    Separate dashboards for administrators and students with tailored views.
+  </Card>
+  <Card title="CSV export" icon="file-csv">
+    Download a full activity report as a UTF-8 CSV file with one click.
+  </Card>
+  <Card title="Responsive design" icon="mobile">
+    Works on desktop, tablet, and mobile without any additional configuration.
+  </Card>
+  <Card title="Five categories" icon="tags">
+    Academic, Sports, Cultural, Volunteering, and Leadership — with colour-coded badges.
+  </Card>
+  <Card title="Filter and search" icon="magnifying-glass">
+    Filter activities by category or month; search students by name or code.
+  </Card>
+</CardGroup>
+
+## Getting started
+
+<Steps>
+  <Step title="Open the application">
+    Open `index.html` in any modern browser, or visit your deployed ESEN URL.
+  </Step>
+  <Step title="Choose your role and log in">
+    Select **Administrator** or **Student** on the login screen and enter your credentials. Demo credentials are shown on the login page.
+  </Step>
+  <Step title="Explore your dashboard">
+    Administrators land on the control panel showing totals for activities, participants, hours, and resolutions. Students land directly on their participation history.
+  </Step>
+  <Step title="Register or view activities">
+    Administrators click **Register activity** to add a new record. Students browse their history or the full activity list under **Activities**.
+  </Step>
+</Steps>
+
+<Note>
+  ESEN stores all data in memory for the current session. Refreshing the page resets data to the built-in demo dataset. For persistent storage, see the [architecture reference](/reference/architecture).
+</Note>
